@@ -1,0 +1,311 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: 216 16% 5%;
+  --foreground: 220 14% 96%;
+  --card: 218 22% 11%;
+  --card-foreground: 220 14% 96%;
+  --popover: 218 24% 9%;
+  --popover-foreground: 220 14% 96%;
+  --primary: 32 95% 44%;
+  --primary-foreground: 24 30% 6%;
+  --secondary: 218 18% 16%;
+  --secondary-foreground: 220 14% 96%;
+  --muted: 218 18% 16%;
+  --muted-foreground: 220 9% 62%;
+  --accent: 218 18% 20%;
+  --accent-foreground: 220 14% 96%;
+  --destructive: 350 89% 60%;
+  --destructive-foreground: 0 0% 100%;
+  --border: 220 20% 18%;
+  --input: 220 20% 18%;
+  --ring: 32 95% 44%;
+  --radius: 0.75rem;
+}
+
+* { border-color: hsl(var(--border)); }
+
+body {
+  margin: 0;
+  font-family: 'DM Sans', sans-serif;
+  background-color: #0B0D10;
+  color: hsl(var(--foreground));
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Safe areas (notches / home indicators) for the PWA and the native
+   Capacitor apps. env() insets are 0 on devices without cutouts, so the
+   desktop and regular mobile-web layouts are unchanged. Requires
+   viewport-fit=cover (public/index.html). */
+#root {
+  padding-top: env(safe-area-inset-top);
+  padding-right: env(safe-area-inset-right);
+  padding-bottom: env(safe-area-inset-bottom);
+  padding-left: env(safe-area-inset-left);
+}
+
+h1, h2, h3, h4, .font-display { font-family: 'Outfit', sans-serif; }
+.font-mono, .tabular-nums { font-family: 'JetBrains Mono', monospace; font-variant-numeric: tabular-nums; }
+
+/* Subtle grain/vignette on the app background */
+.app-bg {
+  background:
+    radial-gradient(1200px 600px at 80% -10%, rgba(217,119,6,0.08), transparent 60%),
+    radial-gradient(900px 500px at -10% 10%, rgba(37,99,235,0.06), transparent 55%),
+    #0B0D10;
+}
+
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: #0B0D10; }
+::-webkit-scrollbar-thumb { background: #262C38; border-radius: 8px; }
+::-webkit-scrollbar-thumb:hover { background: #374151; }
+
+.card-surface {
+  background-color: #14171E;
+  border: 1px solid #222838;
+  border-radius: var(--radius);
+}
+
+/* Invoice Assistant mascot (cash register monster) */
+@keyframes mascot-bob-kf {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-3px); }
+}
+.mascot-bob { animation: mascot-bob-kf 3s ease-in-out infinite; }
+@keyframes mascot-chomp-kf {
+  0%, 100% { transform: scaleY(1); }
+  50% { transform: scaleY(1.7); }
+}
+.mascot-chomp { animation: mascot-chomp-kf 0.55s ease-in-out infinite; }
+@keyframes mascot-paper-kf {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-2.5px); }
+}
+.mascot-paper { animation: mascot-paper-kf 0.55s ease-in-out infinite; }
+.mascot-drawer-open { transform: translateY(3px); transition: transform 0.3s ease; }
+@keyframes mascot-pop-kf {
+  0% { transform: scale(0.4); opacity: 0; }
+  70% { transform: scale(1.15); }
+  100% { transform: scale(1); opacity: 1; }
+}
+.mascot-pop { animation: mascot-pop-kf 0.45s ease both; transform-origin: 168px 40px; }
+
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.animate-rise { animation: rise 0.5s cubic-bezier(0.22,1,0.36,1) both; }
+
+/* Savings-badge shine pass (DataClean checkout / landing bundle). */
+@keyframes shimmer {
+  0% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0); }
+  50% { box-shadow: 0 0 12px 1px rgba(52, 211, 153, 0.35); }
+  100% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0); }
+}
+.animate-shimmer { animation: shimmer 2.6s ease-in-out infinite; }
+
+.brand-mark {
+  background: linear-gradient(135deg, #f59e0b 0%, #b45309 60%, #78350f 100%);
+}
+
+/* DataClean storefront — announcement names + per-half pop (design pass
+   2026-11-11). Oversized extruded type: a stack of offset shadows reads
+   as 3D depth without any image weight. */
+.announce-3d {
+  letter-spacing: -0.01em;
+  text-shadow:
+    0 1px 0 rgba(0,0,0,0.45),
+    0 2px 0 rgba(0,0,0,0.40),
+    0 3px 0 rgba(0,0,0,0.35),
+    0 5px 0 rgba(0,0,0,0.30),
+    0 10px 24px rgba(0,0,0,0.55);
+}
+.announce-amber {
+  color: #fbbf24;
+  text-shadow:
+    0 1px 0 #b45309, 0 2px 0 #92400e, 0 3px 0 #78350f,
+    0 5px 0 rgba(0,0,0,0.35),
+    0 12px 30px rgba(245,158,11,0.35);
+}
+.announce-cyan {
+  color: #22d3ee;
+  text-shadow:
+    0 1px 0 #0e7490, 0 2px 0 #155e75, 0 3px 0 #164e63,
+    0 5px 0 rgba(0,0,0,0.35),
+    0 12px 30px rgba(34,211,238,0.32);
+}
+
+/* Floating headlines (owner ask 2026-11-11): the two product names
+   bob gently — a few px over 5s, ease-in-out, alternating. Transform
+   only, so it never gates visibility; off under reduced motion. */
+@keyframes announce-float {
+  from { transform: translateY(0); }
+  to { transform: translateY(-6px); }
+}
+.announce-float { animation: announce-float 5s ease-in-out infinite alternate; }
+@media (prefers-reduced-motion: reduce) {
+  .announce-float { animation: none; }
+}
+
+/* Scroll reveal for the pricing halves (JS adds .reveal-in on view;
+   no-JS / reduced-motion / no-IO all land on the visible state). */
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.22,1,0.36,1);
+}
+.reveal-in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1; transform: none; transition: none; }
+}
+
+/* Hover tilt — pointer-fine devices only, never under reduced motion. */
+.tilt-scene { perspective: 1100px; }
+.tilt-card { transition: transform 0.35s cubic-bezier(0.22,1,0.36,1), box-shadow 0.35s ease; }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .tilt-card:hover { transform: rotateX(3.5deg) rotateY(-3.5deg) translateY(-4px); }
+}
+
+/* Security visual: a scan line sweeping the shield panel. */
+@keyframes scan-sweep {
+  0% { top: 6%; opacity: 0; }
+  12% { opacity: 1; }
+  88% { opacity: 1; }
+  100% { top: 88%; opacity: 0; }
+}
+.scan-line {
+  animation: scan-sweep 3.2s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .scan-line { animation: none; opacity: 0; }
+}
+
+/* DataClean visual: the clean rows breathe with a soft shine pass. */
+@keyframes row-shine {
+  0%, 100% { opacity: 0.55; }
+  50% { opacity: 1; }
+}
+.row-shine { animation: row-shine 2.8s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .row-shine { animation: none; opacity: 1; }
+}
+
+/* Guided voice fill: the field the walk is currently listening for. */
+.voice-walk-highlight {
+  outline: 2px solid #f59e0b;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 4px rgba(245, 158, 11, 0.18);
+}
+
+/* ============================================================
+   DESIGN STAGE 2 — BOOKKEEPING (2026-11-12)
+   Three product-tied passes, CSS-only, in this shared stylesheet
+   so they land on every page. Books' world: the ruled ledger
+   page, the double-entry column, and posting an entry.
+   ============================================================ */
+
+/* PASS 1 — "Ruled Ledger Paper" (tie: a ledger page is never a
+   blank sheet — faint horizontal ruling runs down the page, so
+   no surface is a blank wall and no region an unstyled void).
+   Layered with the existing amber/blue glows on .app-bg; page
+   roots that paint their own solid background opt in via the
+   .ledger-page class. Pure background gradients — no images,
+   no layout change, negligible paint cost on a phone. */
+.ledger-page {
+  background:
+    radial-gradient(1200px 600px at 80% -10%, rgba(217,119,6,0.08), transparent 60%),
+    radial-gradient(900px 500px at -10% 10%, rgba(37,99,235,0.06), transparent 55%),
+    repeating-linear-gradient(0deg, rgba(226,232,240,0.05) 0 1px, transparent 1px 34px),
+    #0B0D10;
+}
+.app-bg {
+  background:
+    radial-gradient(1200px 600px at 80% -10%, rgba(217,119,6,0.08), transparent 60%),
+    radial-gradient(900px 500px at -10% 10%, rgba(37,99,235,0.06), transparent 55%),
+    repeating-linear-gradient(0deg, rgba(226,232,240,0.05) 0 1px, transparent 1px 34px),
+    #0B0D10;
+}
+
+/* PASS 2 — "Double-Entry Divider + Balanced-Total Rule"
+   (tie: double-entry bookkeeping — a paired vertical divider
+   separates the debit and credit columns of a ledger, and a
+   balanced total is closed with a double underline).
+   (a) Page roots carry the paired amber margin divider down
+       their left edge, like the column divider in a bound ledger.
+   (b) Every .card-surface closes with the accountant's double
+       underline inset along its bottom edge — cards stop being
+       default-framed boxes with blank borders.
+   (c) Table headers close with the same double rule, so ledger
+       and report tables read as ruled account columns. */
+.ledger-page, .app-bg {
+  background-image:
+    radial-gradient(1200px 600px at 80% -10%, rgba(217,119,6,0.08), transparent 60%),
+    radial-gradient(900px 500px at -10% 10%, rgba(37,99,235,0.06), transparent 55%),
+    repeating-linear-gradient(0deg, rgba(226,232,240,0.05) 0 1px, transparent 1px 34px),
+    linear-gradient(90deg, rgba(245,158,11,0.28) 0 1px, transparent 1px),
+    linear-gradient(90deg, rgba(245,158,11,0.16) 0 1px, transparent 1px);
+  background-position: 0 0, 0 0, 0 0, 26px 0, 31px 0;
+  background-repeat: no-repeat, no-repeat, repeat, no-repeat, no-repeat;
+  background-size: auto, auto, auto, 1px 100%, 1px 100%;
+}
+.card-surface {
+  box-shadow:
+    inset 0 -1px 0 0 rgba(245,158,11,0.35),
+    inset 0 -4px 0 0 rgba(245,158,11,0.18);
+}
+table thead th {
+  border-bottom: 3px double rgba(245,158,11,0.45);
+}
+
+/* PASS 3 — "Posting the Entry" (tie: posting an entry into the
+   ledger — the entry is written once, underlined once, and then
+   it sits in the book). ONE-SHOT on view entry only: each card
+   posts in with a single short rise, and each page heading gets
+   a single amber rule drawn under it, like the pen stroke that
+   underlines a freshly posted heading. Nothing loops. Fully
+   disabled under prefers-reduced-motion. */
+@keyframes ledger-post {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.card-surface:not(.animate-pulse) { animation: ledger-post 0.45s cubic-bezier(0.22,1,0.36,1) both; }
+
+.ledger-page h1, .app-bg h1 { position: relative; }
+.ledger-page h1::after, .app-bg h1::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -6px;
+  height: 2px;
+  width: 100%;
+  background: linear-gradient(90deg, rgba(245,158,11,0.65), rgba(245,158,11,0));
+  transform-origin: left;
+  animation: ledger-rule-draw 0.9s cubic-bezier(0.22,1,0.36,1) 0.15s both;
+}
+@keyframes ledger-rule-draw {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .card-surface:not(.animate-pulse) { animation: none; }
+  .ledger-page h1::after, .app-bg h1::after { animation: none; }
+}
+/* Invoice-history tiles: cascade drop-in (owner design order 2026-11-14).
+   Cards start slightly raised and transparent, then settle into the grid
+   with a per-card delay set inline. Reduced-motion users get no cascade —
+   cards simply appear. */
+@keyframes hist-card-in-kf {
+  from { opacity: 0; transform: translateY(-16px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+.hist-card-in { animation: hist-card-in-kf 0.55s cubic-bezier(0.22, 0.9, 0.32, 1) both; }
+@media (prefers-reduced-motion: reduce) {
+  .hist-card-in { animation: none; }
+}
+

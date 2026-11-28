@@ -1,0 +1,10 @@
+code: NZ
+name: New Zealand
+flag: 🇳🇿
+colors:
+  accent: '#00247d'
+languages:
+- en
+- mi
+extended_network: false
+currency: NZD
