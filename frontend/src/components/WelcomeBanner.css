@@ -1,0 +1,170 @@
+/* Welcome banner — settled design: slim, DARK background, YELLOW lettering,
+   thin but readable, gently/slowly scrolling. Parade of empire-site logo
+   floats rides underneath. */
+
+.wb-root {
+  background: #0b0d10;
+  border-bottom: 1px solid #1b2230;
+}
+
+/* ---- ticker ---- */
+.wb-ticker {
+  position: relative;
+  display: flex;
+  align-items: center;
+  background: #050607;
+  color: #facc15; /* yellow lettering on near-black */
+  min-height: 30px;
+  overflow: hidden;
+}
+
+.wb-viewport {
+  flex: 1;
+  overflow: hidden;
+  /* Pause on hover: motion stops while the pointer rests on the ticker. */
+  mask-image: linear-gradient(to right, transparent, black 3%, black 97%, transparent);
+}
+.wb-ticker:hover .wb-track,
+.wb-ticker:focus-within .wb-track {
+  animation-play-state: paused;
+}
+
+.wb-track {
+  display: inline-flex;
+  white-space: nowrap;
+  will-change: transform;
+  padding: 5px 0;
+}
+.wb-track-moving {
+  animation: wb-scroll 70s linear infinite; /* gentle + slow, by design */
+}
+.wb-track-paused {
+  animation: none;
+}
+.wb-half {
+  display: inline-flex;
+}
+.wb-msg {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 26px;
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+.wb-star {
+  font-size: 10px;
+  opacity: 0.85;
+}
+.wb-static {
+  text-align: center;
+  padding: 5px 12px;
+  white-space: normal;
+}
+.wb-static .wb-msg {
+  padding: 0;
+}
+
+@keyframes wb-scroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+.wb-pause {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  margin-right: 6px;
+  border-radius: 6px;
+  color: #facc15;
+  background: transparent;
+  border: 1px solid transparent;
+  cursor: pointer;
+}
+.wb-pause:hover {
+  border-color: #facc15;
+}
+.wb-pause:focus-visible {
+  outline: 2px solid #facc15;
+  outline-offset: 1px;
+}
+
+.wb-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* ---- parade of floats underneath ---- */
+.wb-parade {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 7px 14px 9px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.wb-parade::-webkit-scrollbar {
+  display: none;
+}
+.wb-parade-label {
+  flex-shrink: 0;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: #8a8f98;
+  max-width: 110px;
+  line-height: 1.5;
+}
+.wb-floats {
+  display: flex;
+  gap: 20px;
+  align-items: flex-start;
+  margin: 0 auto;
+}
+.wb-float {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  min-width: 62px;
+  animation: wb-bob 4.6s ease-in-out infinite; /* riding-as-a-float bob */
+}
+.wb-float-name {
+  font-size: 10px;
+  font-weight: 600;
+  color: #d6d3cd;
+  text-align: center;
+  line-height: 1.25;
+}
+.wb-float-sub {
+  display: block;
+  font-weight: 400;
+  font-size: 9px;
+  color: #8a8f98;
+}
+@keyframes wb-bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-3.5px); }
+}
+
+/* ---- responsive: keep it slim on mobile ---- */
+@media (max-width: 640px) {
+  .wb-parade-label { display: none; }
+  .wb-floats { gap: 13px; }
+  .wb-float { min-width: 52px; }
+  .wb-msg { font-size: 12px; padding: 0 18px; }
+}
+
+/* ---- reduced motion: everything static ---- */
+@media (prefers-reduced-motion: reduce) {
+  .wb-track { animation: none !important; }
+  .wb-float { animation: none !important; }
+}
