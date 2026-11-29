@@ -5,6 +5,8 @@ import "@/index.css";
 import App from "@/App";
 import * as serviceWorkerRegistration from "@/serviceWorkerRegistration";
 import { initNativeShell, isNativePlatform } from "@/nativeShell";
+import { initOfflineBooks } from "@/lib/offlineBooks";
+import { sendQueuedEntry } from "@/lib/api";
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -36,3 +38,8 @@ initNativeShell();
 if (!isNativePlatform()) {
   serviceWorkerRegistration.register();
 }
+
+// Offline draft outbox (owner order 2026-11-27): drafts composed with no
+// signal queue on this device and flush — in order, drafts only — when
+// connectivity returns. See src/lib/offlineBooks.js for the safety rules.
+initOfflineBooks(sendQueuedEntry);

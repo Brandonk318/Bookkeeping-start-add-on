@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bookkeeping for small shops — Coming soon | Mind At Ease Solutions</title>
+<meta name="description" content="Bookkeeping, job costing, and invoicing for small shops and crews — sales tax tracked in the flow, 1099 prep without the scramble. Coming soon — sign up now for pre-launch.">
+<meta name="mae-signup-endpoint" content="/api/signup">
+<link rel="canonical" href="https://mindateasesolutions.com/en-us/">
+  <link rel="alternate" hreflang="en-US" href="https://mindateasesolutions.com/en-us/">
+  <link rel="alternate" hreflang="en-GB" href="https://mindateasesolutions.com/en-gb/">
+  <link rel="alternate" hreflang="en-CA" href="https://mindateasesolutions.com/en-ca/">
+  <link rel="alternate" hreflang="fr-CA" href="https://mindateasesolutions.com/fr-ca/">
+  <link rel="alternate" hreflang="en-IE" href="https://mindateasesolutions.com/en-ie/">
+  <link rel="alternate" hreflang="en-AU" href="https://mindateasesolutions.com/en-au/">
+  <link rel="alternate" hreflang="en-NZ" href="https://mindateasesolutions.com/en-nz/">
+  <link rel="alternate" hreflang="x-default" href="https://mindateasesolutions.com/en-us/">
+<link rel="stylesheet" href="/doors.css">
+</head>
+<body style="--accent:#3c3b6e">
+<div class="faces-bar">
+  <div class="wrap"><span class="faces-label">Market</span>
+    <nav class="faces" aria-label="Choose your market">
+      <a href="/en-us/" aria-current="page">🇺🇸 United States</a>
+      <a href="/en-gb/">🇬🇧 United Kingdom</a>
+      <a href="/en-ca/">🇨🇦 Canada (English)</a>
+      <a href="/fr-ca/">🇨🇦 Canada (Français)</a>
+      <a href="/en-ie/">🇮🇪 Ireland</a>
+      <a href="/en-au/">🇦🇺 Australia</a>
+      <a href="/en-nz/">🇳🇿 New Zealand</a>
+    </nav>
+  </div>
+</div>
+
+<header class="hero">
+  <div class="hero-inner">
+    <div class="brand"><span class="mark">✓</span> Mind At Ease Solutions · Bookkeeping</div>
+    <span class="coming-soon">Coming soon</span>
+    <h1>Bookkeeping that keeps itself <em>caught up</em>.</h1>
+    <p class="lede">We are finishing a bookkeeping service for small businesses that are tired of the shoebox, the spreadsheet, and the tax-season scramble. It is not open yet — join the pre-launch list and we will email you once when it opens.</p>
+    <p class="face-note">You are on the <strong>United States</strong> face of this page — sales-tax wording, US tax calendar. This is the default face. Switch faces any time:</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="grid">
+    <article class="card">
+      <div class="type">Job costing</div>
+      <h3>See what every job actually made</h3>
+      <p>Labor, materials, and margin tracked against each job as you go — not rebuilt from memory at month-end.</p>
+    </article>
+    <article class="card">
+      <div class="type">Invoicing</div>
+      <h3>Invoices clients can pay from a link</h3>
+      <p>Send the invoice, the client pays from the link, and the payment lands back on the books automatically.</p>
+    </article>
+    <article class="card">
+      <div class="type">Receipts & bank feeds</div>
+      <h3>Snap receipts; bank activity flows in</h3>
+      <p>Photograph a receipt and the numbers come off it. Bank transactions flow in and get categorized as they arrive.</p>
+    </article>
+    <article class="card">
+      <div class="type">Tax, in your words</div>
+      <h3>Sales tax, tracked in the flow</h3>
+      <p>Sales tax is tracked on every invoice and job as you work, and 1099 prep stops being a January scramble — the records are already there.</p>
+    </article>
+  </div>
+
+  <section class="note">
+    <h2>Built for how US shops run</h2>
+    <p>Sole proprietor or a crew of twelve, the face is the one your accountant asks for at year-end: profit &amp; loss, balance sheet, and a cash forecast — kept current while you work, not rebuilt at tax time. The US tax year ends December 31, and books that never fell behind make it a non-event.</p>
+  </section>
+
+  <section class="gate">
+    <h3>Be first in line when it opens</h3>
+    <p>Join the United States pre-launch list. One email when bookkeeping opens — plus the free tools as they are ready.</p>
+    <form novalidate id="gate-form">
+      <div>
+        <label>Your name
+          <input type="text" name="name" autocomplete="name" required placeholder="Jane Alvarez">
+        </label>
+      </div>
+      <div>
+        <label>Email
+          <input type="email" name="email" autocomplete="email" required placeholder="jane@yourbusiness.com">
+        </label>
+      </div>
+      <input class="hp" type="text" name="company_website" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button class="cta" type="submit">Sign up now for pre-launch</button>
+    </form>
+    <p class="status" id="gate-status" role="status"></p>
+    <p class="fineprint">Coming soon — no launch date promised, no card, nothing to buy today. We will email you once, when it opens. Your email stays with Mind At Ease Solutions and is never sold.</p>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">Mind At Ease Solutions · Bookkeeping is coming soon. General information only — not tax advice.</div>
+</footer>
+
+<script type="module">
+  const S = {"magnet":"door-en-us","err":"Please add your name and a valid email so we can reach you at launch.","ok":"You are on the list. Watch your inbox when we open.","dup":"You are already on the pre-launch list for this face — we have you.","fail":"Something went wrong saving that. Please try again in a moment."};
+  const endpoint = document.querySelector('meta[name="mae-signup-endpoint"]').content;
+  const form = document.getElementById('gate-form');
+  const status = document.getElementById('gate-status');
+  form.addEventListener('submit', async (ev) => {
+    ev.preventDefault();
+    status.className = 'status';
+    const data = new FormData(form);
+    const name = String(data.get('name') ?? '').trim();
+    const email = String(data.get('email') ?? '').trim();
+    if (!name || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
+      status.textContent = S.err; status.classList.add('err'); return;
+    }
+    const btn = form.querySelector('.cta'); btn.disabled = true;
+    try {
+      const res = await fetch(endpoint, {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ name, email, magnet: S.magnet,
+          company_website: data.get('company_website') ?? '',
+          source: location.pathname }),
+      });
+      const out = await res.json().catch(() => ({}));
+      if (!res.ok || !out.ok) throw new Error(out.error ?? 'failed');
+      status.textContent = out.duplicate ? S.dup : S.ok;
+      status.classList.add('ok'); form.reset();
+    } catch {
+      status.textContent = S.fail; status.classList.add('err');
+    } finally { btn.disabled = false; }
+  });
+</script>
+</body>
+</html>

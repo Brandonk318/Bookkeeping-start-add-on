@@ -62,10 +62,23 @@ services:
         sync: false
       - key: STRIPE_DATACLEAN_WEBHOOK_SECRET
         sync: false
-      # Optional only: STRIPE_PRICE_DATACLEAN / STRIPE_PRICE_SECURITY /
-      # STRIPE_PRICE_BUNDLE pin dashboard-managed Stripe Price ids.
-      # When unset, scripts/ensure_stripe_products.py provisions and
-      # records the deterministic ids from the stamped price ladder.
+      # Dashboard-managed Stripe Price ids for the DataClean family
+      # (live account; price/product ids are safe identifiers, not
+      # secrets). Stripe price ID, created 2026-11-14:
+      #   DataClean $12.99/mo — product prod_VcsHOZAQnhrvWp
+      - key: STRIPE_PRICE_DATACLEAN
+        value: price_1UbcXKLlAECgTU1w8b9hj3ak
+      # Stripe price ID, created 2026-11-14:
+      #   Security Suite $18.99/mo — product prod_VcsIsZzcz8kIpY
+      - key: STRIPE_PRICE_SECURITY
+        value: price_1UbcY0LlAECgTU1wa2PdoLh6
+      # Stripe price ID, created 2026-11-14:
+      #   Security + Data Clean Bundle $27.99/mo — product prod_VcsInz9mmhfX5E
+      - key: STRIPE_PRICE_BUNDLE
+        value: price_1UbcY2LlAECgTU1whxPnaxRF
+      # When these are unset, scripts/ensure_stripe_products.py
+      # provisions and records the deterministic ids from the
+      # stamped price ladder instead.
       # Scheduled collections autopilot (off unless ENABLE_SCHEDULER=true):
       - key: ENABLE_SCHEDULER
         value: false
