@@ -1,0 +1,246 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+/* ============================================================================
+   APP DAY-DESK — Design-Pass Program Batch 2, Builder-APP, Passes 5–6
+   Spec: bookkeeping/DESIGN.md "The Night Ledger" (§3–§10) — WINS over the
+   Components kit where they conflict (coordinator note 2026-11-28).
+   ADJUSTMENT LOG (kit -> DESIGN.md): action brass #D97706 -> ledger-violet
+   #5648E8; app canvas obsidian #0B0D10 -> desk #E9E7F2 (light neumorphic);
+   display font Outfit -> Plus Jakarta Sans (800/700/600); card face ->
+   desk-raised #F1EFF8 extruded, inputs -> neu-inset wells; semantic mint/
+   amber/danger kept per DESIGN.md §4 (money-mint #17A673, due-amber
+   #D97E2B, danger #D92D20). Kit classes (.bk-figure, .bk-rise-*, .bk-badge-*)
+   are still consumed for figures/motion/badges; shared index.css is NOT
+   edited by this builder — all overrides are scoped under .app-desk /
+   .portal-night so public/auth surfaces are untouched.
+   ============================================================================ */
+
+.app-desk {
+  --night: #161624; --night-raised: #1F1F31;
+  --ink: #262338; --ink-secondary: #5B5578;
+  --on-dark: #EDEDF4; --fog: #B9B7CC;
+  --ledger-violet: #5648E8; --violet-deep: #3E32B8;
+  --violet-tint: rgba(86,72,232,0.10);
+  --money-mint: #17A673; --due-amber: #D97E2B; --danger: #D92D20;
+  --desk: #E9E7F2; --desk-raised: #F1EFF8; --hairline: #DDD9EC;
+  --neu-out: 6px 6px 14px rgba(38,35,56,0.16), -5px -5px 12px rgba(255,255,255,0.85);
+  --neu-out-sm: 3px 3px 8px rgba(38,35,56,0.14), -2px -2px 6px rgba(255,255,255,0.8);
+  --neu-in: inset 3px 3px 8px rgba(38,35,56,0.14), inset -2px -2px 6px rgba(255,255,255,0.75);
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+/* --- Shell: night rail + night top strip (DESIGN.md §6 nav, both worlds) --- */
+.app-desk .desk-rail { background: var(--night); border-color: rgba(255,255,255,0.08); }
+.app-desk .desk-topbar {
+  background: rgba(22,22,36,0.88);
+  -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px);
+  border-color: rgba(255,255,255,0.08); color: var(--on-dark);
+}
+.app-desk .desk-navlink { transition: color 200ms var(--ease-out), background-color 200ms var(--ease-out), transform 150ms var(--ease-out); }
+.app-desk .desk-navlink:hover { transform: translateX(2px); }
+.app-desk .desk-navlink:focus-visible { outline: 2px solid var(--ledger-violet); outline-offset: 2px; }
+.app-desk .desk-navlink-active {
+  background: var(--violet-tint); color: #BDB4FF;
+  border: 1px solid rgba(86,72,232,0.45) !important;
+  box-shadow: inset 2px 2px 5px rgba(0,0,0,0.35);
+}
+.app-desk .desk-bottombar {
+  background: rgba(22,22,36,0.92);
+  -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px);
+  border-top: 1px solid rgba(255,255,255,0.10);
+}
+.app-desk .desk-bottombar a { min-height: 44px; color: var(--fog); transition: color 200ms var(--ease-out); }
+.app-desk .desk-bottombar a.active { color: #BDB4FF; }
+.app-desk .desk-bottombar a:focus-visible { outline: 2px solid var(--ledger-violet); outline-offset: -2px; }
+
+/* --- Day-desk canvas --- */
+.app-desk-main {
+  background:
+    radial-gradient(900px 480px at 85% -10%, rgba(86,72,232,0.10), transparent 60%),
+    radial-gradient(700px 420px at -10% 0%, rgba(23,166,115,0.06), transparent 55%),
+    var(--desk);
+  color: var(--ink);
+}
+.app-desk-main > * { animation: desk-page-in 160ms var(--ease-out) both; }
+/* Page root (Passes 5–6): every app page's outermost element carries this
+   class — one centred, full-width column so pages share the desk rhythm
+   instead of each inventing its own width. Defined 2026-11-28 (RE-DISPATCH
+   #3): previously used on 19 pages and defined nowhere. */
+.desk-page { width: 100%; max-width: 1280px; margin-inline: auto; min-width: 0; }
+.portal-night.desk-page { max-width: none; margin-inline: 0; }
+@keyframes desk-page-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+/* Type hierarchy on the desk (bold lock-in, Plus Jakarta Sans) */
+.app-desk-main h1, .app-desk-main h2, .app-desk-main h3, .app-desk-main h4,
+.app-desk-main .font-display {
+  font-family: 'Plus Jakarta Sans', sans-serif; color: var(--ink); letter-spacing: -0.02em;
+}
+.desk-title { font-weight: 800; }
+.desk-subtitle { color: var(--ink-secondary) !important; }
+.desk-eyebrow {
+  font-size: 0.75rem; font-weight: 700; text-transform: uppercase;
+  letter-spacing: 0.08em; color: var(--ink-secondary);
+}
+/* Remap the pages' dark-theme greys onto desk ink tones (design layer only) */
+.app-desk-main .text-gray-500, .app-desk-main .text-gray-400 { color: var(--ink-secondary) !important; }
+.app-desk-main .text-gray-300, .app-desk-main .text-gray-200,
+.app-desk-main .text-gray-100, .app-desk-main .text-gray-50 { color: var(--ink) !important; }
+
+/* --- Desk cards: extruded, hover deepens, active presses in --- */
+.app-desk-main .card-surface, .desk-card {
+  background: var(--desk-raised); border: 1px solid rgba(255,255,255,0.65);
+  border-radius: 20px; box-shadow: var(--neu-out); color: var(--ink);
+  transition: box-shadow 200ms var(--ease-out), transform 200ms var(--ease-out);
+}
+.app-desk-main .card-surface:hover, .desk-card:hover { box-shadow: 8px 8px 18px rgba(38,35,56,0.20), -6px -6px 14px rgba(255,255,255,0.9); transform: translateY(-2px); }
+.desk-card:active, .desk-pressable:active { box-shadow: var(--neu-in); transform: translateY(0); }
+
+/* Profit pulse — always first, always largest (Pass 5 signature) */
+.desk-pulse {
+  background: linear-gradient(150deg, #2A2760, var(--night-raised) 55%, var(--night));
+  color: var(--on-dark); border-radius: 20px; border: 1px solid rgba(255,255,255,0.16);
+  box-shadow: 10px 10px 24px rgba(38,35,56,0.28), -6px -6px 16px rgba(255,255,255,0.7);
+  padding: 1.5rem;
+}
+.desk-pulse .desk-pulse-label { color: var(--fog); }
+.desk-pulse .desk-pulse-figure {
+  font-family: 'JetBrains Mono', monospace; font-feature-settings: "tnum";
+  font-size: clamp(2rem, 4.5vw, 3rem); font-weight: 700; line-height: 1.05; color: #fff;
+}
+
+/* Figures: every money/count figure is mono-tabular (DESIGN.md §5) */
+.desk-figure, .app-desk-main .font-mono {
+  font-family: 'JetBrains Mono', monospace !important; font-feature-settings: "tnum";
+}
+
+/* --- Controls on the desk --- */
+.desk-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+  min-height: 44px; padding: 0.625rem 1.125rem; border-radius: 9999px;
+  font-weight: 600; font-size: 0.875rem; cursor: pointer; user-select: none;
+  background: var(--desk-raised); color: var(--ink); border: 1px solid rgba(255,255,255,0.65);
+  box-shadow: var(--neu-out-sm);
+  transition: transform 150ms var(--ease-out), box-shadow 150ms var(--ease-out), background-color 200ms var(--ease-out);
+}
+.desk-btn:hover { transform: translateY(-1px); }
+.desk-btn:active { box-shadow: var(--neu-in); transform: translateY(0); }
+.desk-btn:focus-visible { outline: 2px solid var(--ledger-violet); outline-offset: 2px; }
+.desk-btn:disabled { opacity: 0.45; pointer-events: none; box-shadow: none; }
+.desk-btn-primary { background: var(--ledger-violet); border-color: var(--violet-deep); color: #fff; }
+.desk-btn-primary:hover { background: #6A5CF0; }
+.desk-btn-primary:active { background: var(--violet-deep); box-shadow: var(--neu-in); }
+
+/* Inset wells for every form control inside the app (hard violet focus ring) */
+.app-desk-main input, .app-desk-main select, .app-desk-main textarea, .desk-input {
+  background: var(--desk) !important; color: var(--ink) !important;
+  border: 1px solid var(--hairline) !important; border-radius: 12px;
+  box-shadow: var(--neu-in);
+  transition: box-shadow 200ms var(--ease-out), border-color 200ms var(--ease-out);
+}
+.app-desk-main input::placeholder, .app-desk-main textarea::placeholder { color: var(--ink-secondary); }
+.app-desk-main input:focus, .app-desk-main select:focus, .app-desk-main textarea:focus, .desk-input:focus {
+  outline: 2px solid var(--ledger-violet) !important; outline-offset: 1px; border-color: var(--ledger-violet) !important;
+}
+.app-desk-main button { transition: transform 150ms var(--ease-out), box-shadow 150ms var(--ease-out), background-color 200ms var(--ease-out), color 200ms var(--ease-out); }
+.app-desk-main button:active { transform: scale(0.98); }
+.app-desk-main button:focus-visible, .app-desk-main a:focus-visible {
+  outline: 2px solid var(--ledger-violet); outline-offset: 2px;
+}
+/* Press-in toggle cue (switches / pressed chips) */
+.app-desk-main [aria-pressed="true"], .app-desk-main [data-state="checked"] { box-shadow: var(--neu-in); }
+
+/* --- Ledger tables --- */
+.desk-table-wrap { overflow-x: auto; border-radius: 20px; }
+.app-desk-main table th {
+  font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.08em;
+  color: var(--ink-secondary); border-color: var(--hairline) !important;
+}
+.app-desk-main table td { border-color: var(--hairline) !important; color: var(--ink); }
+.app-desk-main table tbody tr { transition: background-color 200ms var(--ease-out); }
+.app-desk-main table tbody tr:hover { background: var(--violet-tint) !important; }
+@media (max-width: 767px) {
+  /* Tables become stacked row-cards; figures stay mono-tabular/right-aligned */
+  .desk-table-stack table, .desk-table-stack thead, .desk-table-stack tbody,
+  .desk-table-stack tr, .desk-table-stack td { display: block; width: 100%; }
+  .desk-table-stack thead { position: absolute; left: -9999px; }
+  .desk-table-stack tr {
+    background: var(--desk-raised); border: 1px solid rgba(255,255,255,0.65);
+    border-radius: 16px; box-shadow: var(--neu-out-sm); margin: 0 0 12px; padding: 8px 4px;
+  }
+  .desk-table-stack td { border: 0 !important; text-align: right; }
+  .desk-table-stack td:first-child { text-align: left; font-weight: 600; }
+}
+
+/* --- States: skeleton loading, empty, error (Pass 5 state classes) --- */
+.desk-skeleton { padding: 1.5rem 0; }
+.desk-skeleton-row {
+  height: 18px; border-radius: 8px; margin-bottom: 14px;
+  background: linear-gradient(90deg, var(--hairline) 25%, #F4F2FA 50%, var(--hairline) 75%);
+  background-size: 200% 100%; animation: desk-shimmer 1.4s linear infinite;
+}
+.desk-skeleton-row.w-60 { width: 60%; } .desk-skeleton-row.w-40 { width: 40%; }
+@keyframes desk-shimmer { from { background-position: 200% 0; } to { background-position: -200% 0; } }
+.desk-empty {
+  background: var(--desk); border-radius: 16px; box-shadow: var(--neu-in);
+  color: var(--ink-secondary); padding: 3rem 1.5rem; text-align: center; font-size: 0.875rem;
+}
+.desk-error { border: 1px solid rgba(217,45,32,0.45) !important; }
+.desk-error-text { color: var(--danger); }
+
+/* Semantic chips — money state only, never chrome (DESIGN.md §4/§6) */
+.desk-chip-paid { background: rgba(23,166,115,0.12); color: #0E6B4A; border: 1px solid rgba(23,166,115,0.35); }
+.desk-chip-due { background: rgba(217,126,43,0.14); color: #8A4E12; border: 1px solid rgba(217,126,43,0.4); }
+.app-desk-main .text-emerald-400, .app-desk-main .text-emerald-300 { color: #0E7A55 !important; }
+.app-desk-main .text-amber-400, .app-desk-main .text-amber-300, .app-desk-main .text-amber-500 { color: #9A5B14 !important; }
+.app-desk-main .text-rose-400, .app-desk-main .text-red-400 { color: var(--danger) !important; }
+.app-desk-main .text-sky-400 { color: var(--violet-deep) !important; }
+
+/* Staggered card entrance (<=40ms per card, DESIGN.md §9) */
+.desk-stagger > * { animation: desk-page-in 200ms var(--ease-out) both; }
+.desk-stagger > *:nth-child(2) { animation-delay: 40ms; }
+.desk-stagger > *:nth-child(3) { animation-delay: 80ms; }
+.desk-stagger > *:nth-child(4) { animation-delay: 120ms; }
+.desk-stagger > *:nth-child(n+5) { animation-delay: 160ms; }
+
+@media (prefers-reduced-motion: reduce) {
+  .app-desk-main > *, .desk-stagger > * { animation: none !important; }
+  .desk-skeleton-row { animation: none; }
+  .app-desk-main .card-surface:hover, .desk-card:hover, .desk-btn:hover { transform: none; }
+}
+
+/* --- Portal (Pass 6): client-facing = night-glass, not the desk --- */
+.portal-night { background: var(--night, #161624); font-family: 'Plus Jakarta Sans', sans-serif; }
+.portal-night .card-surface {
+  background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.16);
+  -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px);
+  border-radius: 20px; box-shadow: 0 24px 60px rgba(0,0,0,0.45); color: #EDEDF4;
+  transition: border-color 200ms cubic-bezier(0.23,1,0.32,1);
+}
+.portal-night .card-surface:hover { border-color: rgba(255,255,255,0.28); }
+.portal-night .font-mono { font-family: 'JetBrains Mono', monospace; font-feature-settings: "tnum"; }
+/* Total/Balance figures (gap-closure 2026-11-28): the totals rows set
+   font-semibold (600) on the whole row; when the JetBrains Mono 600
+   webfont weight is unavailable (offline / font CDN unreachable),
+   Chromium SYNTHESIZES the weight by double-drawing the 400 face,
+   which renders the Total figure smeared/double-struck while the
+   400-weight Subtotal/Paid rows stay clean (proof finding,
+   screenshots/proof/proof-portal-desktop.png). Pin the figure itself
+   to the real 500 face and forbid weight synthesis so it always
+   renders from a true face; hierarchy comes from the row's size and
+   label weight, per DESIGN.md §5 (figures are mono tabular). */
+.portal-night .portal-total-figure { font-weight: 500; font-synthesis: none; letter-spacing: 0; }
+/* Contrast re-check (Pass 6 second pass, gap-closure 2026-11-28):
+   PortalView's meta lines, table heads, row labels and footer note use
+   Tailwind gray-500 (#6B7280, 2.97:1) and gray-600 (#4B5563, 2.37:1)
+   on the night/glass surfaces — both FAIL WCAG AA. DESIGN.md's
+   secondary-text tone on dark is fog #B9B7CC (7.31:1 on glass,
+   9.12:1 on night). Remap both greys to fog inside .portal-night
+   only; app-desk surfaces keep their own remaps. */
+.portal-night .text-gray-500, .portal-night .text-gray-600 { color: #B9B7CC !important; }
+.portal-night button:focus-visible, .portal-night a:focus-visible, .portal-night input:focus {
+  outline: 2px solid #5648E8; outline-offset: 2px;
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .portal-night .card-surface { background: #1F1F31; }
+}

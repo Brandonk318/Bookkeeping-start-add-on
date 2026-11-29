@@ -100,7 +100,7 @@ export default function Simulator() {
   if (!loaded) return <Loading />;
   const v = res && VERDICT[res.verdict];
   const maxCash = res ? Math.max(...res.projection.map(p => p.cash_cents), base?.cash_cents ?? 0) : 0;
-  return <div className="space-y-6">
+  return <div className="space-y-6 desk-page">
       <PageHeader title={t("simulator.canIAffordIt")} subtitle="Test big decisions against your real cash flow before you commit." />
       <div className="grid lg:grid-cols-[380px_1fr] gap-6">
         <Card className="p-5 space-y-3 h-fit">

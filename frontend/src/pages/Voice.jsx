@@ -69,7 +69,7 @@ export default function Voice() {
     ask(form);
   };
   if (!loaded) return <Loading />;
-  return <div className="space-y-6 max-w-2xl mx-auto">
+  return <div className="space-y-6 max-w-2xl mx-auto desk-page">
       <PageHeader title={t("voice.voiceBooks")} subtitle="Talk to your books — get a voice-note answer back." />
       <Card className="p-6 flex flex-col items-center gap-4">
         <Button onClick={recording ? stop : start} disabled={busy} className={`rounded-full w-24 h-24 ${recording ? "bg-rose-600 hover:bg-rose-500" : "bg-blue-600 hover:bg-blue-500"}`} data-testid="voice-mic">

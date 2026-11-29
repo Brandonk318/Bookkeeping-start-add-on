@@ -1,0 +1,123 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+/* ============================================================================
+   AUTH NIGHT DOOR — Design-Pass Program Batch 2, Builder B, Pass 4
+   Spec: bookkeeping/DESIGN.md "The Night Ledger" (§3–§10) + PASS-PLAN Pass 4.
+   Auth = glass on the night backdrop (marketing world), hard violet focus
+   outlines, semantic danger errors, four equal sign-in doors (house standard:
+   Google, Facebook, Apple, email link). Scoped under .auth-night so app-desk
+   (Builder-APP) and night-ledger (Builder-Public) surfaces are untouched.
+   Tokens mirror DESIGN.md §4 — DESIGN.md outranks the brass Components kit.
+   ============================================================================ */
+
+.auth-night {
+  --night: #161624; --night-raised: #1F1F31;
+  --ink: #262338; --ink-secondary: #5B5578;
+  --on-dark: #EDEDF4; --fog: #B9B7CC;
+  --ledger-violet: #5648E8; --violet-deep: #3E32B8;
+  --violet-tint-dark: rgba(86,72,232,0.20);
+  --money-mint: #17A673; --due-amber: #D97E2B; --danger: #D92D20;
+  --glass: rgba(255,255,255,0.08); --glass-border: rgba(255,255,255,0.16);
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  background:
+    radial-gradient(620px 340px at 10% -4%, rgba(86,72,232,0.38), transparent 65%),
+    radial-gradient(540px 320px at 90% 6%, rgba(23,166,115,0.18), transparent 65%),
+    radial-gradient(760px 460px at 50% 112%, rgba(86,72,232,0.16), transparent 65%),
+    var(--night);
+  color: var(--on-dark);
+  font-family: 'Plus Jakarta Sans', sans-serif;
+}
+.auth-night h1, .auth-night h2, .auth-night .font-display {
+  font-family: 'Plus Jakarta Sans', sans-serif; letter-spacing: -0.02em; color: var(--on-dark);
+}
+.auth-night .auth-figure { font-family: 'JetBrains Mono', monospace; font-feature-settings: "tnum"; }
+
+/* Glass auth card (falls back to solid night-raised where blur is missing) */
+.auth-card {
+  background: var(--glass); border: 1px solid var(--glass-border); border-radius: 20px;
+  -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px);
+  box-shadow: 0 24px 60px rgba(0,0,0,0.45);
+  padding: 1.75rem;
+  animation: auth-rise 200ms var(--ease-out) both;
+}
+@keyframes auth-rise { from { opacity: 0; transform: translateY(8px) scale(0.98); } to { opacity: 1; transform: none; } }
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .auth-card { background: var(--night-raised); }
+}
+@media (max-width: 767px) { .auth-card { background: rgba(31,31,49,0.94); } }
+
+/* Four doors — equal glass buttons, house sign-in standard */
+.auth-door {
+  display: flex; align-items: center; justify-content: center; gap: 0.6rem;
+  width: 100%; min-height: 44px; padding: 0.65rem 1rem; border-radius: 9999px;
+  background: var(--glass); border: 1px solid var(--glass-border); color: var(--on-dark);
+  font-weight: 600; font-size: 0.9rem; cursor: pointer;
+  transition: border-color 200ms var(--ease-out), transform 150ms var(--ease-out), background-color 200ms var(--ease-out);
+}
+.auth-door:hover { border-color: rgba(255,255,255,0.32); transform: translateY(-1px); }
+.auth-door:active { transform: translateY(0); }
+.auth-door:focus-visible { outline: 3px solid var(--ledger-violet); outline-offset: 2px; }
+.auth-door:disabled { opacity: 0.5; pointer-events: none; }
+.auth-door svg { flex-shrink: 0; }
+
+/* The one violet action per view */
+.auth-primary {
+  background: var(--ledger-violet) !important; color: #fff !important;
+  min-height: 44px; border-radius: 9999px; font-weight: 600;
+  transition: background-color 160ms var(--ease-out), transform 150ms var(--ease-out);
+}
+.auth-primary:hover { background: #6A5CF0 !important; }
+.auth-primary:active { background: var(--violet-deep) !important; transform: translateY(1px); }
+.auth-primary:focus-visible { outline: 3px solid var(--ledger-violet); outline-offset: 2px; }
+.auth-primary:disabled { opacity: 0.55; }
+
+/* Glass fields on night, hard violet focus outline (never shadow alone) */
+.auth-night input {
+  background: rgba(255,255,255,0.06) !important; color: var(--on-dark) !important;
+  border: 1px solid var(--glass-border) !important; border-radius: 12px; min-height: 44px;
+  transition: border-color 200ms var(--ease-out);
+}
+.auth-night input::placeholder { color: var(--fog); }
+.auth-night input:focus {
+  outline: 3px solid var(--ledger-violet) !important; outline-offset: 1px;
+  border-color: var(--ledger-violet) !important;
+}
+.auth-night label { color: var(--fog); }
+
+/* States: error (semantic danger, plain language), success, loading skeleton */
+.auth-error {
+  border: 1px solid rgba(217,45,32,0.55); background: rgba(217,45,32,0.12);
+  color: #FFD9D4; border-radius: 12px; padding: 0.75rem 1rem; font-size: 0.875rem;
+}
+.auth-success-icon { color: var(--money-mint); }
+.auth-error-icon { color: #FF8A7A; }
+.auth-skeleton-row {
+  height: 18px; border-radius: 8px; margin-bottom: 14px;
+  background: linear-gradient(90deg, rgba(255,255,255,0.08) 25%, rgba(255,255,255,0.18) 50%, rgba(255,255,255,0.08) 75%);
+  background-size: 200% 100%; animation: auth-shimmer 1.4s linear infinite;
+}
+.auth-skeleton-row.w-60 { width: 60%; } .auth-skeleton-row.w-40 { width: 40%; }
+@keyframes auth-shimmer { from { background-position: 200% 0; } to { background-position: -200% 0; } }
+
+/* Demo / secondary tiles on night */
+.auth-tile {
+  background: var(--glass); border: 1px solid var(--glass-border); border-radius: 12px;
+  min-height: 44px; transition: border-color 200ms var(--ease-out);
+}
+.auth-tile:hover { border-color: rgba(86,72,232,0.55); }
+.auth-tile:focus-visible { outline: 3px solid var(--ledger-violet); outline-offset: 2px; }
+
+/* Onboarding step progress — neumorphic segmented control previewing the
+   desk world (PASS-PLAN Pass 4), rendered inside the app shell on the desk */
+.setup-segments { display: flex; gap: 6px; margin: 0 0 14px; }
+.setup-segment {
+  flex: 1; height: 8px; border-radius: 9999px; background: #E9E7F2;
+  box-shadow: inset 2px 2px 5px rgba(38,35,56,0.16), inset -2px -2px 4px rgba(255,255,255,0.75);
+}
+.setup-segment.is-done { background: #5648E8; box-shadow: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .auth-card { animation: none; }
+  .auth-skeleton-row { animation: none; }
+  .auth-door:hover, .auth-primary:active { transform: none; }
+}

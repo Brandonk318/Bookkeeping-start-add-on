@@ -27,7 +27,7 @@ export default function FirmDashboard() {
   }, [user]);
   if (!loaded) return <Loading />;
   if (!["owner", "accountant"].includes(user?.role)) return <Card className="p-10 text-center text-gray-500 text-sm">{t("firmdashboard.accountantsAndOwnersOnly")}</Card>;
-  return <div className="space-y-6">
+  return <div className="space-y-6 desk-page">
       <PageHeader title={t("firmdashboard.firmDashboard")} subtitle={`${clients.length} client workspace${clients.length === 1 ? "" : "s"} under your care.`} />
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
         {clients.map(c => <Card key={c.tenant_id} className="p-5">

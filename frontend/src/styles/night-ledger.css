@@ -1,0 +1,56 @@
+/* Night Ledger — public marketing tokens. Source: program DESIGN.md ("The Night
+   Ledger"), which OUTRANKS the Components kit (COMPONENTS.md) where they conflict.
+   Adjustment noted: Components kit used brass/obsidian (#0B0D10 / #D97706, Outfit)
+   from the older design_guidelines.json; DESIGN.md supersedes with ink-violet
+   night #161624, ledger-violet #5648E8, Plus Jakarta Sans. bk- classes are NOT
+   redefined here; public surfaces consume DESIGN.md tokens via nl- classes. */
+:root{
+  --nl-night:#161624; --nl-night-raised:#1F1F31; --nl-ink:#262338;
+  --nl-ink-secondary:#5B5578; --nl-on-dark:#EDEDF4; --nl-fog:#B9B7CC;
+  --nl-violet:#5648E8; --nl-violet-deep:#3E32B8; --nl-violet-tint:rgba(86,72,232,.10);
+  --nl-violet-tint-dark:rgba(86,72,232,.20);
+  --nl-mint:#17A673; --nl-amber:#D97E2B; --nl-danger:#D92D20;
+  --nl-desk:#E9E7F2; --nl-desk-raised:#F1EFF8; --nl-canvas-light:#F7F6FB;
+  --nl-hairline:#DDD9EC;
+  --nl-glass:rgba(255,255,255,.08); --nl-glass-border:rgba(255,255,255,.16);
+  --nl-ease:cubic-bezier(.23,1,.32,1);
+}
+.nl-page{background:var(--nl-night);color:var(--nl-on-dark);font-family:"Plus Jakarta Sans",system-ui,sans-serif;min-height:100vh;overflow-x:hidden}
+.nl-aurora{position:relative}
+.nl-aurora::before{content:"";position:absolute;inset:0;pointer-events:none;background:
+  radial-gradient(560px 320px at 12% -4%,rgba(86,72,232,.38),transparent 65%),
+  radial-gradient(520px 300px at 88% 8%,rgba(23,166,115,.20),transparent 65%),
+  radial-gradient(700px 420px at 50% 110%,rgba(86,72,232,.16),transparent 65%)}
+.nl-aurora>*{position:relative}
+.nl-display{font-family:"Plus Jakarta Sans",system-ui,sans-serif;font-weight:800;letter-spacing:-.02em;line-height:1.05}
+.nl-h{font-family:"Plus Jakarta Sans",system-ui,sans-serif;font-weight:700;letter-spacing:-.02em}
+.nl-eyebrow{font-size:.75rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--nl-fog)}
+.nl-eyebrow-light{color:var(--nl-ink-secondary)}
+.nl-figure{font-family:"JetBrains Mono",monospace;font-feature-settings:"tnum";font-variant-numeric:tabular-nums}
+.nl-glass{background:var(--nl-glass);border:1px solid var(--nl-glass-border);border-radius:20px;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);transition:transform .2s var(--nl-ease),border-color .2s var(--nl-ease)}
+.nl-glass:hover{border-color:rgba(255,255,255,.28);transform:translateY(-2px)}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.nl-glass{background:var(--nl-night-raised)}}
+@media (max-width:767px){.nl-glass{background:rgba(31,31,49,.92)}}
+.nl-btn-primary{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;background:var(--nl-violet);color:#fff;font-weight:600;font-size:.9rem;min-height:44px;padding:.7rem 1.4rem;border-radius:9999px;transition:background .16s var(--nl-ease),transform .16s var(--nl-ease)}
+.nl-btn-primary:hover{background:var(--nl-violet-deep)}
+.nl-btn-primary:active{transform:translateY(1px)}
+.nl-btn-primary:focus-visible,.nl-btn-ghost:focus-visible,.nl-chip:focus-visible{outline:3px solid var(--nl-violet);outline-offset:2px}
+.nl-btn-ghost{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;background:var(--nl-glass);border:1px solid var(--nl-glass-border);color:var(--nl-on-dark);font-weight:600;font-size:.9rem;min-height:44px;padding:.7rem 1.4rem;border-radius:9999px;backdrop-filter:blur(16px);transition:border-color .16s var(--nl-ease)}
+.nl-btn-ghost:hover{border-color:rgba(255,255,255,.32)}
+.nl-btn-ghost-dark{background:var(--nl-violet-tint);color:var(--nl-ink);border:1px solid transparent}
+.nl-chip{display:inline-flex;align-items:center;min-height:44px;padding:.45rem 1rem;border-radius:9999px;background:var(--nl-violet-tint-dark);border:1px solid var(--nl-glass-border);color:var(--nl-on-dark);font-size:.85rem;font-weight:500}
+.nl-desk-card{background:var(--nl-desk-raised);color:var(--nl-ink);border-radius:20px;padding:1.5rem;box-shadow:8px 8px 18px rgba(38,35,56,.14),-6px -6px 14px rgba(255,255,255,.75);transition:transform .2s var(--nl-ease),box-shadow .2s var(--nl-ease)}
+.nl-desk-card:hover{transform:translateY(-2px);box-shadow:10px 12px 22px rgba(38,35,56,.18),-6px -6px 14px rgba(255,255,255,.8)}
+.nl-light-band{background:var(--nl-canvas-light);color:var(--nl-ink)}
+.nl-rise{animation:nlRise .45s var(--nl-ease) both}
+.nl-rise-1{animation-delay:.05s}.nl-rise-2{animation-delay:.1s}.nl-rise-3{animation-delay:.15s}.nl-rise-4{animation-delay:.2s}
+@keyframes nlRise{from{opacity:0;transform:translateY(10px) scale(.98)}to{opacity:1;transform:none}}
+.nl-faq{border-top:1px solid var(--nl-hairline)}
+.nl-faq summary{cursor:pointer;font-weight:700;padding:1rem 0;list-style:none}
+.nl-faq summary::-webkit-details-marker{display:none}
+.nl-nav{background:var(--nl-night);border-bottom:1px solid rgba(255,255,255,.08)}
+/* .nl-btn-ghost sets display:inline-flex and outranks Tailwind's hidden utility
+   in the bundle cascade, so nav-link hiding needs its own rule (mobile nav fix). */
+@media (max-width:639px){.nl-nav-optional{display:none!important}}
+.nl-footer{background:var(--nl-night);border-top:1px solid rgba(255,255,255,.08);color:var(--nl-fog)}
+@media (prefers-reduced-motion:reduce){.nl-rise{animation:none}.nl-glass,.nl-desk-card,.nl-btn-primary{transition:none}}
